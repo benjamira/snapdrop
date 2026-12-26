@@ -43,8 +43,8 @@ jobs:
       - id: tag
         run: |
           last=$(git tag --list 'v*' --sort=-v:refname | head -n1)
-          IFS=. read -r major minor patch <<<"${last#v}"
-          version="v${major}.${minor}.$((patch + 1))"
+          IFS=. read -r major minor _ <<<"${last#v}"
+          version="v${major}.${minor}.$(TZ=Europe/Berlin date +%Y%m%d%H%M)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git tag -a "$version" -m "Woechentlicher Neubau"
